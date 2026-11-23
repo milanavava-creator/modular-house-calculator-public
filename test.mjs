@@ -30,6 +30,7 @@ const baseState = {
   septicLos: 0,
   wellMeters: 0,
   caisson: 0,
+  electricityConnection: 0,
   stairs: 0,
   plinth: 0,
   airConditioner: 0,
@@ -62,12 +63,14 @@ const engineering = context.calculate({
   foundationPiles: 10,
   wellMeters: 30,
   septicLos: 100000,
-  caisson: 80000
+  caisson: 80000,
+  electricityConnection: 150000
 });
 assert.equal(engineering.terrace, 0, "Без выбранной террасы сумма не учитывается");
 assert.equal(engineering.foundation, 120000);
 assert.equal(engineering.well, 120000);
-assert.equal(engineering.engineering, 420000);
+assert.equal(engineering.electricityConnection, 150000);
+assert.equal(engineering.engineering, 570000);
 
 const additional = context.calculate({
   ...baseState,

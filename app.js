@@ -36,6 +36,7 @@ function getState() {
     septicLos: value(data, "septicLos"),
     wellMeters: value(data, "wellMeters"),
     caisson: value(data, "caisson"),
+    electricityConnection: value(data, "electricityConnection"),
     stairs: value(data, "stairs"),
     plinth: value(data, "plinth"),
     airConditioner: value(data, "airConditioner"),
@@ -82,7 +83,7 @@ function calculate(s) {
 
   const foundation = s.foundationPiles * FIXED_RATES.pile;
   const well = s.wellMeters * FIXED_RATES.wellMeter;
-  const engineering = foundation + s.septicLos + well + s.caisson;
+  const engineering = foundation + s.septicLos + well + s.caisson + s.electricityConnection;
 
   const delivery = Math.max(0, s.distance - 30) * s.rates.delivery;
   const additional = s.stairs + s.plinth + s.airConditioner + delivery;
@@ -93,7 +94,7 @@ function calculate(s) {
 
   return {
     area, moduleCount, base, flooring, windows, heating, ceiling, terrace, bathrooms,
-    foundation, well, engineering, delivery, additional, subtotal, discount, total
+    foundation, well, electricityConnection: s.electricityConnection, engineering, delivery, additional, subtotal, discount, total
   };
 }
 
